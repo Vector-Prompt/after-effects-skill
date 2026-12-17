@@ -1,0 +1,28 @@
+[Attach your Reference Frame Screenshot / Design Image here]
+
+Following 100% of the rules in the workspace After Effects skill (`SKILL.md` and all `references/` guides — `channel-standards.md`, `pro-glass-and-3d-cards.md`, `apple-ui-patterns.md`, `3d-kinetic-and-camera.md`, `expressions-cookbook.md`) and `ae_templates/_channel_helpers.jsxinc`, build an After Effects 2026 ES3 `.jsx` animation script matching the attached frame and save it under `ae_templates/<Category>/` (e.g., `Text_Animations`, `UI_Animations`, `Glass_And_3D_Cards`, `SaaS_Explainers`, `Reels_And_Shorts`):
+
+- Format & Resolution: [1920x1080 (16:9 YouTube) / 1080x1920 (9:16 Reels/Shorts)] @ 60fps
+- Background Theme: [Dark / Neon (QCA ON) OR Light / Studio (QCA OFF — strictly skip `QCA_Finishing`)]
+- Text & Visual Elements: [Specify any custom text/colors to change, or keep faithful to the reference image]
+- Background Image / Texture / Video (if you have a separate file for the background, provide its path; otherwise keep "None — create native AE backdrop / 4-Color Gradient"):
+  - [Example: Background -> `C:\path\to\background.png` (or `.mp4` / `.jpg` — use as full-bleed backdrop)]
+  - [If no separate background file, delete the line above and keep "None — create native AE backdrop / 4-Color Gradient"]
+- UI Elements / Product Images / Mockups (if you have separate images for cards, mockups, illustrations, or hero photos, provide their paths; otherwise keep "None — build with native AE shapes"):
+  - [Example: Element 1 -> `C:\path\to\element1.png` (place at Card 1 / Hero Center)]
+  - [Example: Element 2 -> `C:\path\to\mockup.png` (place at Right Panel)]
+  - [If no separate element images, delete the lines above and keep "None — build with native AE shapes"]
+- Icons (if you have separate `.png`/`.svg` icon files, list them below; otherwise keep "None — draw with native AE vector shapes"):
+  - [Example: Icon 1 -> `C:\path\to\icon1.png` (place inside Card 1)]
+  - [Example: Icon 2 -> `C:\path\to\icon2.svg` (place in Header)]
+  - [If no separate icons, delete the lines above and keep "None — draw with native AE vector shapes"]
+- Voiceover Duration & Markers: [Example: ~10.0s (`Main_Voiceover_Sync`), add Layer Markers per scene beat]
+- Output File Name: [Script_Name_Sample.jsx]
+
+Important (Mandatory Technical & Quality Rules):
+1. Architecture & Sync: Use `//@include "../_channel_helpers.jsxinc"`, build the entire animation inside `Anim_PreComp`, place it into `Main_Voiceover_Sync`, and wire voiceover-ready markers via `setupVoiceoverMarkers()`. If external Background / Elements / Icons files are provided above, import and bind them cleanly via `importExternalAsset()`.
+2. Symmetric Animate-In & Animate-Out: Every element must have both a smooth Animate-In and a Kinetic Animate-Out (`addKineticOutro()` — reading pre-expression values with `valueAtTime(..., true)`) before `preDur` ends.
+3. Realistic Physics & Motion Blur: Apply asymmetric Speed-Graph curves (`setSmoothCurve(prop, 88-90, 16-18)`), `bounceExpr()`, Squash & Stretch, and smooth living float (`Math.sin`/`noise`). Enable `.motionBlur = true` on every animated shape, text, icon, matte, and precomp layer with `shutterAngle = 360-540`.
+4. Typography & Cursive Rule: Use `Bricolage Grotesque` / `Recursive` for display/UI text. If the screenshot contains **cursive/script text**, pick **ONLY ONE** font from `Luxurious_Script` (`script_luxurious`), `Sacramento` (`script_sacramento`), or `Alex_Brush` (`script_alex`) and use that single cursive font consistently throughout the animation (never mix multiple cursive fonts in one animation).
+5. Pro Card, Glass & Glow Finish: Give UI cards the 4-layer frosted glass finish (`addGlassCardEffect()` — Shape-Adjustment Box Blur + corner-locked `ADBE 4ColorGradient` + rotating `CC Light Sweep` specular rim). Use `addSmoothOrbitGlowBorder()` for moving border glow. Reset child `Scale = [100,100]` (`3D`: `[100,100,100]`) and `Rotation = 0` after parenting, and animate parent Null `Scale` last.
+6. AE 26.x ES3 Strict Safety: Pure ES3 (`var`, string `+`, no `let`/`const`/`=>`/backticks/chained ternaries, no reserved words `short|int|char|byte|long|float|double|boolean`). Use `2` for stroke line cap (`LineCapType` is undefined in ES3). Verify 0 expression errors via `safeSetExpr()` + `auditCompExpressions()`, call `mainComp.openInViewer()` at the end, and run an ES3 lint check before delivering.
